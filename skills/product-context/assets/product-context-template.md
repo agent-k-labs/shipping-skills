@@ -1,53 +1,31 @@
 # Product Context
 
-> Fill this in and save it in your project root. AI agent skills will reference it automatically so you don't have to repeat yourself every session.
+> Local source of truth. Unknown is valid. Never include keys, private customer identifiers, prompts, or full payment records. Update confirmed choices only with the founder's agreement.
 
----
+- Product name / URL (if publicly approved):
+- One-line description (buyer + outcome):
+- Target user (role + context + pain moment):
+- Core pain (with evidence, not invented interview quote):
+- Core promise / useful result:
+- Current alternatives and differentiator:
+- Current stage and exact branch/deployment if known:
+- Core action success receipt (what proves working):
+- Free / paid boundary and price hypothesis (approved or proposed):
+- Unit cost floor, target margin, fees/refunds (unknown until measured):
+- Primary acquisition channel and why:
+- Tech stack and available local checks:
+- 30-day goal and kill/iterate criteria (founder decision):
+- Constraints, privacy, budget and approvals required:
+- Known objections / remaining assumptions:
 
-**Product name:**
-<!-- e.g., TaskFlow -->
+## Evidence register
 
-**One-line description:**
-<!-- What it does in one sentence. Lead with the outcome, not the technology.
-e.g., "TaskFlow helps freelancers invoice clients without leaving their browser." -->
+| Claim | Evidence tier | Status (verified/partial/unverified) | Source or check, date | Gap / next test |
+|---|---|---|---|---|
+| ... | ... | unverified | ... | ... |
 
-**Target user:**
-<!-- Be specific. Role + context + pain moment.
-e.g., "Freelance designers who forget to invoice until a project is two weeks old." -->
+## Decision log
 
-**Core pain:**
-<!-- The problem in the user's words.
-e.g., "Invoicing feels admin-heavy, so I delay it until it's awkward." -->
-
-**Core promise:**
-<!-- What life looks like after using this. Transformation, not features.
-e.g., "Invoice in 30 seconds at the end of every project, while the details are still fresh." -->
-
-**Key differentiator:**
-<!-- Why this, not the alternative they're already using.
-e.g., "Unlike generic invoice tools, TaskFlow works inside the tools designers already use." -->
-
-**Current stage:**
-<!-- pre-launch / waitlist / live / post-launch -->
-
-**Pricing model:**
-<!-- free / freemium ($X/mo for Pro) / one-time ($X) / usage-based -->
-
-**Primary launch channels:**
-<!-- Where your users actually hang out.
-e.g., Twitter/X, Product Hunt, r/freelance, Designer Slack groups -->
-
-**Built with:**
-<!-- e.g., Bolt.new / Lovable / v0 / Replit / Claude Code / custom Next.js -->
-
-**First 30-day goal:**
-<!-- A single concrete number.
-e.g., "100 signups" / "10 paying customers" / "1,000 waitlist emails" -->
-
-**Known objections:**
-<!-- What users say when they don't buy.
-e.g., "I already use FreshBooks" / "Looks too simple for what I need" -->
-
-**Comparable alternatives:**
-<!-- Tools they'd use instead.
-e.g., FreshBooks, HoneyBook, Wave, plain Google Sheets -->
+| Date | Decision or open question | Owner | Approval/evidence |
+|---|---|---|---|
+| ... | ... | founder/agent | pending |

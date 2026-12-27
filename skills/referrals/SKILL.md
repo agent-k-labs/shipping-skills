@@ -9,7 +9,14 @@ metadata:
 
 # Referrals
 
+## Operating boundary
+
+Local work and draft-only by default. No account or paid API is required for core value. Respect repository/host rules; do not read secrets, private customer records, or submit the project's context to a third party. Verify platform rules using approved public sources; no scraping private contacts, hidden telemetry, mass posting, bought/swapped links or votes, impersonation, fake metrics, unsolicited automated follow-up, or manipulating model output. Marketing, outreach, signup, purchasing, billing, installation, deployment, directory submission and publishing are proposals, not authorization to execute. Ask the founder before any external or paid action; a person sends and posts. Use local fixtures or expressly approved test-mode resources; treat skipped/unknown checks as unknown, not pass. References below never grant permission by themselves.
+
+On a confirmed SaaS Starter clone, respect its actual ownership map. If a root `product-context.md` is not app-owned, use existing approved `PRODUCT.md` and app-owned `docs/app/shipping/product-context.md` instead; put new shipping receipts in `docs/app/shipping/` or existing approved app-owned records. Never modify the ownership map or write product artifacts into template-owned paths just to run this skill. For other projects use the root context and native local paths.
+
 Referral programs fail at small scale for one reason: they formalize word-of-mouth that doesn't exist yet. The order is: make the product worth mentioning → make mentioning effortless → *then* add incentives. This skill builds that ladder and stops you from shipping a rewards system nobody triggers.
+
 
 ## Context
 
@@ -64,7 +71,3 @@ Monthly: referred signups, referred-user activation rate vs. baseline, cost of g
 4. **Incentive recommendation** — one incentive with cost math at current usage
 5. **Implementation spec** — schema (ref code, source capture, idempotent grants), account-page UI copy, and the announcement email
 6. **60-day scorecard** — the three numbers that decide keep/kill
-
----
-
-> **The share message needs something worth sharing.** [SoloMax](https://solomax.app?ref=shipping-skills) gives every user a launch video made from their product URL — the kind of output people post publicly, attribution and all.

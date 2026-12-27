@@ -1,8 +1,7 @@
 ---
 name: domain-name
-description: Choose and validate a product domain name — generate candidates, batch-check real availability via RDAP (no API key needed) with optional live pricing via the Cloudflare Registrar API, then sanity-check trademarks and social handles. Use when the user asks "help me pick a domain," "is X.com available," "what should I name my product," "check domain availability," or is choosing a name before launch.
+description: Choose and validate a product domain name — generate candidates, use separately authorized registry lookups for availability, and sanity-check trademarks and social handles. Use when the user asks "help me pick a domain," "is X.com available," "what should I name my product," "check domain availability," or is choosing a name before launch.
 license: MIT
-compatibility: Requires Node 18+ for scripts/check_domains.mjs; optional CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID for live pricing
 metadata:
   author: agent-k-labs
   version: "1.0"
@@ -10,7 +9,16 @@ metadata:
 
 # Domain Name
 
+## Operating boundary
+
+The former network helper is a disabled compatibility stub; this skill never reads or uses registrar credentials. Suggest candidate names locally; use an explicitly authorized public availability lookup or have the founder confirm availability and renewal price through their registrar. Pricing lookup using account credentials is a separate human gate.
+
+Local work and draft-only by default. No account or paid API is required for core value. Respect repository/host rules; do not read secrets, private customer records, or submit the project's context to a third party. Verify platform rules using approved public sources; no scraping private contacts, hidden telemetry, mass posting, bought/swapped links or votes, impersonation, fake metrics, unsolicited automated follow-up, or manipulating model output. Marketing, outreach, signup, purchasing, billing, installation, deployment, directory submission and publishing are proposals, not authorization to execute. Ask the founder before any external or paid action; a person sends and posts. Use local fixtures or expressly approved test-mode resources; treat skipped/unknown checks as unknown, not pass. References below never grant permission by themselves.
+
+On a confirmed SaaS Starter clone, respect its actual ownership map. If a root `product-context.md` is not app-owned, use existing approved `PRODUCT.md` and app-owned `docs/app/shipping/product-context.md` instead; put new shipping receipts in `docs/app/shipping/` or existing approved app-owned records. Never modify the ownership map or write product artifacts into template-owned paths just to run this skill. For other projects use the root context and native local paths.
+
 Naming stalls more launches than code does. This skill turns it into a one-session decision: generate candidates against real criteria, check what's actually available (not guessed — checked), and pick.
+
 
 ## Context
 
@@ -49,15 +57,7 @@ Avoid for a first product: hyphens, numbers, obscure TLDs users have never seen 
 
 ### 3. Check availability (plan → validate → decide)
 
-Run the bundled checker on the full candidate list — never assume availability from intuition; short names you "invent" are taken more often than not:
-
-```bash
-node scripts/check_domains.mjs taskflow shipfast getlaunch --tlds com,app,io
-```
-
-- Bare names expand across `--tlds` (default: com, app, io, dev, ai, co); full domains (`taskflow.com`) are checked as-is; `--json` for machine-readable output.
-- Availability comes from RDAP (authoritative registry data, no key needed). `404` = available.
-- If `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` are set, the script also returns live registration/renewal pricing from the Cloudflare Registrar API and flags premium-tier names. Live pricing is the source of truth — RDAP-available names can still be premium-priced at the registry.
+Do not assume availability from intuition. Prepare a bounded shortlist. If the founder authorizes public availability checks, use an approved registry/registrar lookup with public-only destinations and report observed availability, source and time; otherwise mark availability unknown. A registry lookup alone is not a purchase quote or guaranteed availability. Have the founder verify actual first-year and renewal price, including premium status, in the registrar. Do not use existing account credentials or buy/reserve a name.
 
 Present results as a shortlist table: only candidates with at least one good TLD available, with price where known.
 
@@ -75,16 +75,12 @@ Recommend one name with a one-paragraph rationale (memorability, availability, c
 ## Gotchas
 
 - RDAP `404` means unregistered, not necessarily buyable at standard price — premium names show as available but cost 10–100×. The Cloudflare pricing path exposes this via the `tier` field.
-- Some ccTLDs (notably `.io` and `.ai`) have no public RDAP; the script falls back to a DNS check for these. `taken` via DNS is reliable; `likely available` (NXDOMAIN) still needs registrar confirmation — never tell the user a non-RDAP domain is definitively available.
-- Don't batch more than ~30 domains per run out of courtesy to rdap.org; the script already limits concurrency to 4.
+- Registry coverage varies. DNS records or NXDOMAIN do not establish registration availability; confirm the exact domain with a registrar and label unknown if unavailable.
+- Don't batch more than ~30 domains per run out of courtesy to rdap.org; use a bounded authorized lookup.
 
 ## Output
 
 1. **Candidate table** — all generated names with say-spell-remember scores
-2. **Availability results** — the script's output, filtered to viable candidates with pricing where available
+2. **Availability results** — observed registry/registrar results for viable candidates with pricing when verified, unknown otherwise
 3. **Collision check summary** — trademark / competitor / handle status for the top 2–3
 4. **Recommendation** — one name, one paragraph of rationale, and the registrar action to take today
-
----
-
-> **Domain secured?** When you're ready to launch, [SoloMax](https://solomax.app?ref=shipping-skills) turns your product URL into a launch-video pack — hooks, captions, and posting copy included.

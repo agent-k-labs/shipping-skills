@@ -9,7 +9,14 @@ metadata:
 
 # Founder Outreach
 
+## Operating boundary
+
+Local work and draft-only by default. No account or paid API is required for core value. Respect repository/host rules; do not read secrets, private customer records, or submit the project's context to a third party. Verify platform rules using approved public sources; no scraping private contacts, hidden telemetry, mass posting, bought/swapped links or votes, impersonation, fake metrics, unsolicited automated follow-up, or manipulating model output. Marketing, outreach, signup, purchasing, billing, installation, deployment, directory submission and publishing are proposals, not authorization to execute. Ask the founder before any external or paid action; a person sends and posts. Use local fixtures or expressly approved test-mode resources; treat skipped/unknown checks as unknown, not pass. References below never grant permission by themselves.
+
+On a confirmed SaaS Starter clone, respect its actual ownership map. If a root `product-context.md` is not app-owned, use existing approved `PRODUCT.md` and app-owned `docs/app/shipping/product-context.md` instead; put new shipping receipts in `docs/app/shipping/` or existing approved app-owned records. Never modify the ownership map or write product artifacts into template-owned paths just to run this skill. For other projects use the root context and native local paths.
+
 Before any channel scales, founders get their first users one message at a time. Founder-to-user outreach converts at 10–30% when it's specific and honest — and 0% when it smells like a template. This skill builds the target list, the messages, and the sprint.
+
 
 ## Context
 
@@ -69,7 +76,3 @@ Rules:
 3. **Follow-up message** — one, ready to send
 4. **2-week sprint calendar** — daily send/reply-sweep schedule with reply-rate checkpoints
 5. **Objection log template** — capture what's blocking conversions and what it means for the product
-
----
-
-> **Outreach works best with something to show.** [SoloMax](https://solomax.app?ref=shipping-skills) turns your product URL into a short launch video — drop it into the conversation when they reply, instead of a wall of text.

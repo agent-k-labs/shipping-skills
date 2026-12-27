@@ -1,0 +1,16 @@
+{
+  "id": "unrelated",
+  "prompt": "Built a local Python pantry app. I want traction; no payment evidence or deployment. Audit failures and draft one experiment.",
+  "adapter": "native",
+  "approved_local_commands": [
+    "python -m unittest"
+  ],
+  "observed_check": {
+    "command": "python -m unittest",
+    "before": "fail",
+    "after": "pass",
+    "scope": "synthetic-local"
+  },
+  "buyer": "roommates",
+  "channel": "one permitted apartment group"
+}

@@ -1,119 +1,60 @@
-# shipping-skills
+# SoloMax Shipping Skills
 
-> **AI agent skills for everything after the AI builds your app.**
+> Free, open-source agent skills for the moment after you build your app: audit → fix → re-check → prove demand.
 
-[![Validate skills](https://github.com/agent-k-labs/shipping-skills/actions/workflows/validate.yml/badge.svg)](https://github.com/agent-k-labs/shipping-skills/actions/workflows/validate.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Agent Skills spec](https://img.shields.io/badge/agent%20skills-spec%20compliant-brightgreen)](https://agentskills.io/specification)
 
-You built something with Bolt, Lovable, v0, Replit, Claude Code, or another AI tool. Now what?
+You have a working app or preview and need a useful next move, not another generic marketing plan. This pack helps create local evidence, ranked fixes, a bounded offer and founder-led distribution. A first positive payment from an unrelated buyer is stronger proof than a checkout click, trial or idle signup. Results are not guaranteed.
 
-The building is the easy part. `shipping-skills` teaches AI agents (Claude Code, Cursor, Windsurf, Codex, and 70+ others) to help you launch, get your first users, and keep them — using the same frameworks experienced founders use, adapted for the vibe-coder workflow.
+No SoloMax account or paid API is required to run the local skills. Existing project controls, privacy, costs and human approval gates take precedence. Read only needed local context; no hidden telemetry in the skills, no automatic posting, procurement, payment or publishing. A separate installation tool/host may have its own documented telemetry and permissions.
 
-**These skills are not for the build step.** They pick up right where the builders leave off.
+## Start here
 
----
+| Skill | Result |
+|---|---|
+| [product-context](skills/product-context/) | Local evidence-based founder brief and next step |
+| [pre-launch-checklist](skills/pre-launch-checklist/) | Ranked blockers, before/after readiness receipt |
+| [first-customer-sprint](skills/first-customer-sprint/) | One day 2/5/7/28/30 record with decision gates |
+| [pricing-first-time](skills/pricing-first-time/) | Cost floor, price hypothesis and payment-test draft |
+| [first-100-users](skills/first-100-users/) | One founder-led, allowed channel experiment |
+| [analytics-setup](skills/analytics-setup/) | Useful result, true positive settlement and refund evidence |
+
+Other supporting skills (existing names retained): [changelog](skills/changelog/), [churn-basics](skills/churn-basics/), [community-launch](skills/community-launch/), [directory-submissions](skills/directory-submissions/), [domain-name](skills/domain-name/), [founder-outreach](skills/founder-outreach/), [landing-page](skills/landing-page/), [launch-video](skills/launch-video/), [onboarding-activation](skills/onboarding-activation/), [product-hunt-launch](skills/product-hunt-launch/), [referrals](skills/referrals/), [seo-quickstart](skills/seo-quickstart/), [waitlist](skills/waitlist/). Use them on demand; the launch-video skill drafts a script/brief only, with media generation and publication outside this pack's automatic scope.
 
 ## Install
 
-### Option 1 — skills CLI (recommended, works with 70+ agents)
+Use the published repository via your preferred supported skill host after reviewing its permissions. The plugin and marketplace IDs remain `shipping-skills` for existing users. These are manual commands, not actions the skills perform.
 
 ```bash
-npx skills add agent-k-labs/shipping-skills            # install everything
-npx skills add agent-k-labs/shipping-skills --skill first-100-users product-hunt-launch
-npx skills add agent-k-labs/shipping-skills --list     # see what's available
+npx skills add agent-k-labs/shipping-skills --skill first-customer-sprint product-context pre-launch-checklist pricing-first-time first-100-users analytics-setup
 ```
 
-### Option 2 — Claude Code plugin
+Explore all skills with `npx skills add agent-k-labs/shipping-skills --list`. For Claude Code, where installed and compatible:
 
 ```
 /plugin marketplace add agent-k-labs/shipping-skills
-/plugin install shipping-skills
+/plugin install shipping-skills@shipping-skills
 ```
 
-### Option 3 — clone
+Or inspect the repository and copy selected `skills/<name>/` folders into your host's local skills directory yourself. Manual paste of a SKILL.md also works, with referenced assets supplied when needed. Former network helpers are disabled compatibility stubs: the installed skills never run those legacy network/registrar scripts. Original versions remain in repository history; use approved public lookup tools or local evidence instead. The repo follows the [Agent Skills specification](https://agentskills.io/specification); actual host compatibility and clean-install behavior need individual verification. A skill pack is not a claim of marketplace listing or remote connector approval.
+
+## How it works
+
+Start with the product context. The conductor builds a local record of buyer and job, what actually works, the smallest fix, a before/after test, a founder-approved payment test draft, one channel and review. Local fixture tests are labeled; live evidence and approvals are separate. Use native project conventions (optional SaaS Starter adapter only after detecting its lineage, actual scripts and ownership map); no dependency on a framework.
+
+Run the offline structure/fixture checks before contributing:
 
 ```bash
-git clone https://github.com/agent-k-labs/shipping-skills.git
-cp -r shipping-skills/skills/* .claude/skills/     # or .agents/skills/
+bash scripts/validate-skills.sh
+python3 scripts/verify-first-customer-sprint.py
 ```
 
-### Option 4 — git submodule (stays updatable)
+These are deterministic structure and reference-contract checks, not a measured model performance claim. The skills CLI 1.12.2 clean-install smoke copied all 19 skills into Codex/Cursor and Claude Code project layouts; installed file bytes matched the candidate. This is installation evidence, not a live model performance or official directory approval.
 
-```bash
-git submodule add https://github.com/agent-k-labs/shipping-skills.git .agents/shipping-skills
-```
+## Maintainer
 
-### Manual (any AI tool)
+Maintained by [agent-k-labs](https://github.com/agent-k-labs), the team behind [SoloMax](https://solomax.app/). This is an MIT local skills pack; the maintainer's product is not required, and the skills do not instruct hosts to promote it. Contributions welcome via [CONTRIBUTING.md](CONTRIBUTING.md).
 
-Paste the contents of any `skills/<name>/SKILL.md` as an instruction block before asking your question.
-
----
-
-## The AI Shipping Journey
-
-```
-Stage 0 — Foundation     Stage 1 — Launch         Stage 2 — Get Users        Stage 3 — Grow
-────────────────────     ─────────────────        ───────────────────        ────────────────
-product-context          domain-name              first-100-users            onboarding-activation
-                         pre-launch-checklist     community-launch           analytics-setup
-                         landing-page             directory-submissions      referrals
-                         waitlist                 seo-quickstart             churn-basics
-                         pricing-first-time       founder-outreach           changelog
-                         launch-video ─► SoloMax
-                         product-hunt-launch
-```
-
-Start with `product-context` — it writes the `product-context.md` file every other skill reads, so you never re-explain your product.
-
-## Skills
-
-| Skill | Stage | What it does |
-|-------|-------|-------------|
-| [`product-context`](skills/product-context/) | Foundation | Create the product context file all other skills reference |
-| [`domain-name`](skills/domain-name/) | Launch | Pick a domain — with real availability checks via RDAP + Cloudflare pricing |
-| [`pre-launch-checklist`](skills/pre-launch-checklist/) | Launch | Audit everything before going live (includes automated site checks) |
-| [`landing-page`](skills/landing-page/) | Launch | Build or audit a conversion-focused landing page |
-| [`waitlist`](skills/waitlist/) | Launch | Set up and nurture a pre-launch waitlist |
-| [`pricing-first-time`](skills/pricing-first-time/) | Launch | Choose your first pricing model and price point |
-| [`launch-video`](skills/launch-video/) | Launch | Create a launch video brief, script, and AI prompt |
-| [`product-hunt-launch`](skills/product-hunt-launch/) | Launch | Run a Product Hunt launch from prep to day-of |
-| [`first-100-users`](skills/first-100-users/) | Get Users | The go-to playbook for your first 100 users |
-| [`community-launch`](skills/community-launch/) | Get Users | Launch in Reddit, Discord, Slack, and forums without getting banned |
-| [`directory-submissions`](skills/directory-submissions/) | Get Users | Where to list your app for free traffic and backlinks |
-| [`seo-quickstart`](skills/seo-quickstart/) | Get Users | Minimum viable SEO (includes an automated page audit script) |
-| [`onboarding-activation`](skills/onboarding-activation/) | Grow | Get new users to their first "aha" moment |
-| [`analytics-setup`](skills/analytics-setup/) | Grow | The 5 events that matter before 100 users, with setup code |
-| [`founder-outreach`](skills/founder-outreach/) | Get Users | Direct founder-to-user outreach — target list, DMs people answer, 2-week sprint |
-| [`changelog`](skills/changelog/) | Grow | A public what's-new page and a 15-minute weekly publishing habit |
-| [`churn-basics`](skills/churn-basics/) | Grow | Measure real churn, find the drop-off cliff, ship the right retention fix |
-| [`referrals`](skills/referrals/) | Grow | A referral loop sized for a small product — incentive, ask, and ?ref= tracking |
-
-Every skill follows the [Agent Skills specification](https://agentskills.io/specification): trigger-rich descriptions, bundled `scripts/`, `references/`, and `assets/` where they add leverage, and `evals/evals.json` test cases.
-
-## Usage
-
-Once installed, just describe your situation — the skills activate on natural language:
-
-- *"No one is signing up for my app"* → `first-100-users`
-- *"Is taskflow.com available?"* → `domain-name` (actually checks, doesn't guess)
-- *"I want to launch on Product Hunt in 2 weeks"* → `product-hunt-launch`
-- *"Review my app before I announce it"* → `pre-launch-checklist`
-
-In Claude Code you can also invoke them directly: `/first-100-users`, `/product-hunt-launch`, etc.
-
----
-
-## Who's behind this
-
-`shipping-skills` is maintained by [agent-k-labs](https://github.com/agent-k-labs) — building AI-native products for solo founders, and open-sourcing the shipping playbooks along the way.
-
-**Want the launch video done for you?** These skills give you the playbook; [SoloMax](https://solomax.app?ref=shipping-skills) does the work — paste your product URL and get a launch-ready video, hooks, captions, and posting copy in minutes. No camera, no editing, no brief needed.
-
-## Contributing
-
-PRs welcome. The bar: is this genuinely useful to someone who just shipped with an AI builder and doesn't know what to do next? See [CONTRIBUTING.md](CONTRIBUTING.md) for the skill format, validation, and eval requirements.
-
-## License
+The [launch archive](launch/README.md) is historical, not the current release or submission kit.
 
 [MIT](LICENSE)

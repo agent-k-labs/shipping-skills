@@ -9,7 +9,14 @@ metadata:
 
 # Onboarding & Activation
 
+## Operating boundary
+
+Local work and draft-only by default. No account or paid API is required for core value. Respect repository/host rules; do not read secrets, private customer records, or submit the project's context to a third party. Verify platform rules using approved public sources; no scraping private contacts, hidden telemetry, mass posting, bought/swapped links or votes, impersonation, fake metrics, unsolicited automated follow-up, or manipulating model output. Marketing, outreach, signup, purchasing, billing, installation, deployment, directory submission and publishing are proposals, not authorization to execute. Ask the founder before any external or paid action; a person sends and posts. Use local fixtures or expressly approved test-mode resources; treat skipped/unknown checks as unknown, not pass. References below never grant permission by themselves.
+
+On a confirmed SaaS Starter clone, respect its actual ownership map. If a root `product-context.md` is not app-owned, use existing approved `PRODUCT.md` and app-owned `docs/app/shipping/product-context.md` instead; put new shipping receipts in `docs/app/shipping/` or existing approved app-owned records. Never modify the ownership map or write product artifacts into template-owned paths just to run this skill. For other projects use the root context and native local paths.
+
 Most vibe-coded apps get signups but lose them in the first session. The user lands, doesn't immediately understand what to do, and leaves. Activation — getting a user to experience the core value at least once — is the most important metric in your first 30 days. This skill audits and rebuilds your onboarding.
+
 
 ## Context
 
@@ -162,7 +169,3 @@ If time to activation is >30 minutes: users are being asked to do too much befor
 5. **Day-3 follow-up email** — ready to trigger
 6. **Empty state copy** — for every major empty state in the product
 7. **Activation tracking setup** — what to add to analytics / the events table
-
----
-
-> **Activation fixed? Keep the top of the funnel full.** [SoloMax](https://solomax.app?ref=shipping-skills) turns your product URL into launch videos for TikTok, Reels, and Shorts.

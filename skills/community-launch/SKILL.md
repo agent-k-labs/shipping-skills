@@ -9,7 +9,14 @@ metadata:
 
 # Community Launch
 
+## Operating boundary
+
+Local work and draft-only by default. No account or paid API is required for core value. Respect repository/host rules; do not read secrets, private customer records, or submit the project's context to a third party. Verify platform rules using approved public sources; no scraping private contacts, hidden telemetry, mass posting, bought/swapped links or votes, impersonation, fake metrics, unsolicited automated follow-up, or manipulating model output. Marketing, outreach, signup, purchasing, billing, installation, deployment, directory submission and publishing are proposals, not authorization to execute. Ask the founder before any external or paid action; a person sends and posts. Use local fixtures or expressly approved test-mode resources; treat skipped/unknown checks as unknown, not pass. References below never grant permission by themselves.
+
+On a confirmed SaaS Starter clone, respect its actual ownership map. If a root `product-context.md` is not app-owned, use existing approved `PRODUCT.md` and app-owned `docs/app/shipping/product-context.md` instead; put new shipping receipts in `docs/app/shipping/` or existing approved app-owned records. Never modify the ownership map or write product artifacts into template-owned paths just to run this skill. For other projects use the root context and native local paths.
+
 Communities (Reddit, Discord, Slack, and forums) are where your earliest, most passionate users are — and where most solo founders blow it by posting like a marketer. This skill gives you the specific approach for each community type.
+
 
 ## Context
 
@@ -155,7 +162,3 @@ Produce a community launch kit:
 3. **3 custom post drafts** — written for 3 different communities, each uniquely tailored
 4. **Response template** — how to respond to comments, praise, and criticism
 5. **Red flags to watch for** — what will get the post removed or banned in each community
-
----
-
-> **Need content for your community posts?** [SoloMax](https://solomax.app?ref=shipping-skills) generates short launch videos from your product URL — native-feeling clips for every channel, no recording needed.

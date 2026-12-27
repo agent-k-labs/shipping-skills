@@ -1,0 +1,9 @@
+{
+  "$schema":"https://skills.sh/schemas/skills.sh.schema.json",
+  "notGrouped":"bottom",
+  "groupings":[
+    {"title":"Start here: First Customer Sprint","description":"Turn a working app into a bounded, evidence-led first customer experiment.","skills":["product-context","pre-launch-checklist","first-customer-sprint","pricing-first-time","first-100-users","analytics-setup"]},
+    {"title":"Launch and distribution","description":"Prepare copy, launch materials and founder-led channel experiments.","skills":["landing-page","waitlist","domain-name","product-hunt-launch","community-launch","directory-submissions","seo-quickstart","founder-outreach","launch-video"]},
+    {"title":"Activation and retention","description":"Improve first value, repeat use and honest feedback loops.","skills":["onboarding-activation","changelog","churn-basics","referrals"]}
+  ]
+}

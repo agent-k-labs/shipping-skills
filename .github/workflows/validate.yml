@@ -14,3 +14,5 @@ jobs:
         run: bash scripts/validate-skills.sh
       - name: Validate marketplace.json
         run: python3 -c "import json; json.load(open('.claude-plugin/marketplace.json'))"
+      - name: Validate first-customer reference contract
+        run: python3 scripts/verify-first-customer-sprint.py

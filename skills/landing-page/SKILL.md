@@ -9,7 +9,14 @@ metadata:
 
 # Landing Page
 
+## Operating boundary
+
+Local work and draft-only by default. No account or paid API is required for core value. Respect repository/host rules; do not read secrets, private customer records, or submit the project's context to a third party. Verify platform rules using approved public sources; no scraping private contacts, hidden telemetry, mass posting, bought/swapped links or votes, impersonation, fake metrics, unsolicited automated follow-up, or manipulating model output. Marketing, outreach, signup, purchasing, billing, installation, deployment, directory submission and publishing are proposals, not authorization to execute. Ask the founder before any external or paid action; a person sends and posts. Use local fixtures or expressly approved test-mode resources; treat skipped/unknown checks as unknown, not pass. References below never grant permission by themselves.
+
+On a confirmed SaaS Starter clone, respect its actual ownership map. If a root `product-context.md` is not app-owned, use existing approved `PRODUCT.md` and app-owned `docs/app/shipping/product-context.md` instead; put new shipping receipts in `docs/app/shipping/` or existing approved app-owned records. Never modify the ownership map or write product artifacts into template-owned paths just to run this skill. For other projects use the root context and native local paths.
+
 Most AI-built apps ship with a landing page that describes features instead of solving the visitor's problem. This skill audits existing landing pages or builds a new one using the framework that converts for solo-founder products.
+
 
 ## Context
 
@@ -139,7 +146,3 @@ If time is short, the single highest-leverage fix is almost always the hero head
 - Full copy for all 7 sections using [assets/landing-page-template.md](assets/landing-page-template.md) as the skeleton — fill every bracket, deliver as one file ready to hand to a designer or paste into Webflow/Framer/Next.js
 - 5 headline variants ranked by recommendation
 - Notes on what visual assets (screenshots, GIF, video) are needed for each section
-
----
-
-> **Landing page live?** [SoloMax](https://solomax.app?ref=shipping-skills) reads it and turns it into a launch video, hooks, and captions automatically.

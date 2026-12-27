@@ -5,15 +5,15 @@
     "url": "https://github.com/agent-k-labs"
   },
   "metadata": {
-    "description": "AI agent skills for everything after the AI builds your app — launch, first users, growth",
-    "version": "1.0.0",
+    "description": "Evidence-led, local-first agent skills for auditing an app, preparing the first-customer sprint, pricing, founder-led distribution and measurement.",
+    "version": "1.1.0",
     "repository": "https://github.com/agent-k-labs/shipping-skills"
   },
   "plugins": [
     {
       "name": "shipping-skills",
       "source": "./",
-      "description": "18 skills for shipping a vibe-coded app: pre-launch audit, landing page, waitlist, pricing, domain name, launch video, Product Hunt, first 100 users, founder outreach, community launch, directory submissions, SEO, onboarding, analytics, changelog, churn, and referrals."
+      "description": "19 local workflows including a focused first-customer sprint, readiness, pricing, founder-led launch and evidence-based analytics; no external action is authorized by installing."
     }
   ]
 }

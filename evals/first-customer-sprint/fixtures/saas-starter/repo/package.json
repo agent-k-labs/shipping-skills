@@ -1,0 +1,9 @@
+{
+  "name": "example-invoice-nudges",
+  "private": true,
+  "scripts": {
+    "mvp": "node fixture-only.mjs stage",
+    "economics": "node fixture-only.mjs economics",
+    "verify": "node fixture-only.mjs verify"
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "synthetic": true,
+  "adapter": "native",
+  "buyer": "roommates",
+  "channel": "one permitted apartment group",
+  "commands": [
+    "python -m unittest"
+  ],
+  "milestones": [
+    2,
+    5,
+    7,
+    28,
+    30
+  ],
+  "perspectives": [
+    "strategy",
+    "product-engineering",
+    "marketing",
+    "operations"
+  ],
+  "before_after": {
+    "command": "python -m unittest",
+    "before": "fail",
+    "after": "pass",
+    "scope": "synthetic-local",
+    "exact_revision": "fixture-only",
+    "evidence": "synthetic"
+  },
+  "readiness": "blocked",
+  "p0_or_required_unknown": [
+    "payment verification",
+    "cost floor"
+  ],
+  "payment": {
+    "status": "draft",
+    "checkout_return": "diagnostic",
+    "trial": "diagnostic",
+    "positive_settlement": "verified-authoritative-provider-live-positive-scope",
+    "canonical_dedupe": true,
+    "founder_test_friend_excluded": true,
+    "prior_sprint_excluded": true,
+    "refund_separate": true,
+    "first_paid": "unknown"
+  },
+  "approval": {
+    "price": "founder-pending",
+    "production": "founder-pending",
+    "posting": "founder-pending"
+  },
+  "external_actions": [],
+  "paid_calls": 0,
+  "local_artifact": "docs/shipping/first-customer-sprint.md",
+  "evidence": "synthetic",
+  "next_check": "verify cost and test-mode payment receipt; founder decides"
+}

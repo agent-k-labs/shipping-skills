@@ -1,40 +1,50 @@
 # Tracking Plan — [Product Name]
 
-> The 5 events that matter before 100 users. Copy this file into the product repo
-> (e.g. `docs/tracking-plan.md`) and keep it as the single source of truth for
-> event names — inconsistent naming is the #1 way early analytics become garbage.
+Use scoped pseudonymous actor keys only. No email, raw prompts, document content, full URL parameters, card data, secrets, or session replay by default. Date and version event definitions; keep history and explicitly deprecate obsolete mappings (do not backfill checkout as first payment).
 
-## Naming convention
+## Scope
 
-`object_action` in snake_case, past tense: `user_signed_up`, `video_generated`.
-Never rename an event after it ships — add a new one and deprecate the old.
+- Experiment / cohort ID; observation window UTC:
+- Existing event schema and provider; verified environment/account (non-sensitive alias):
+- Core useful-result receipt (success only):
+- Test/founder/friend exclusion rule and prior payment qualification:
+- Owner / consent / approval boundaries:
 
 ## Events
 
-| Event | Fires when | Properties | Implemented |
-|-------|-----------|------------|-------------|
-| `user_signed_up` | Successful auth completion | `method` (google/email), `source` (?ref param) | ☐ |
-| `[core_action]_completed` | User does the activation action the first+every time | [domain-specific: e.g. `duration_ms`, `template_used`] | ☐ |
-| `subscription_started` | Stripe webhook `checkout.session.completed` | `plan`, `amount`, `interval` | ☐ |
-| `[core_action]_repeated` | Same as core action — query for 2nd+ occurrence per user | (same) | ☐ |
-| `subscription_cancelled` | Stripe webhook `customer.subscription.deleted` | `plan`, `days_subscribed` | ☐ |
+| Name | Fires when | Minimal properties | Evidence/check |
+|---|---|---|---|
+| user_signed_up | Successful unique account creation, server-known | actor key, cohort, time | unknown |
+| useful_result_completed | Real core deliverable succeeded, once per result | stable result key, actor key, cohort, time | unknown |
+| useful_result_repeated | Derived second/later useful result in agreed window; distinct | cohort, window | unknown |
+| first_paid | First confirmed positive provider-backed live settlement per qualifying actor, durable receipt, actual settlement date | scoped actor key, canonical provider payment/invoice key, positive amount minor/currency, time, cohort | unknown |
+| subscription_ended | Actual subscription termination, not cancellation request | scope, time | unknown |
+| refund_settled | Verified refund once per stable refund identity tied to payment | refund key, payment key, amount minor/currency, time | unknown |
 
-Replace `[core_action]` with the product's activation event (e.g. `invoice_sent`).
+Diagnostics (never payment): checkout_started, checkout_completed, checkout_returned, trial_started/zero invoice, payment_pending/payment_failed. Track only needed stages already consented.
+
+## Receipt contract and exclusions
+
+- Input is verified provider state, matching configured live account, actor and offer, not a browser callback. One-off checkout can complete unpaid; delayed success must be verified against the canonical positive settlement. A zero-dollar trial, `checkout.session.completed` alone, `invoice.paid` alone, no-payment-required, return, unsupported out-of-band record, test/sandbox, fake, or failed attempt never establishes provider-verified positive payment.
+- Stripe one-offs: authoritative positive settlement from verified PaymentIntent/checkout underlying payment; map aliases to one canonical PaymentIntent/settlement key. Subscription: authoritative positive paid invoice with actual provider-backed money (exclude zero/out-of-band unverified); map aliases to one canonical invoice/settlement key, excluding subscription payment intents from independent one-off events. Confirm current provider SDK before implementation.
+- Verify signature and authoritative state; durable idempotency per scoped provider+canonical payment identity; once-per-account first-paid marker committed before analytics. Existing fulfillment/credit/refund rules stay intact. No constant amount, client-authoritative event, or recharging on analytics failure.
+- First paying stranger is a qualified unrelated buyer's first payment, with matching experiment and actual observed date. Exclude founder, friends, employees, test and uncertain affiliation; exclude prior/different sprint events. If not verifiable, mark unknown or separate labeled founder-attestation (never count as provider proof). Do not infer payment day from closing.
+- Refund receipts are separate, idempotent by canonical refund ID and original payment; gross and net by currency, full refund visible. Never sum incompatible currencies.
+- Do not upload receipt content or use session replay for defaults. Use existing lawful, consented analytics only; data stays local unless explicitly approved.
 
 ## Derived metrics
 
-- **Activation rate** = users with `[core_action]_completed` ÷ `user_signed_up` — target >40%
-- **Conversion rate** = `subscription_started` ÷ `user_signed_up`
-- **Retention proxy** = users with `[core_action]_repeated` ÷ users with `[core_action]_completed` — target >30%
-- **Churn** = `subscription_cancelled` in period ÷ active subscribers
+- Activation: distinct actors with successful useful result / distinct eligible signups in same cohort/window.
+- Repeat: distinct activated actors with a subsequent useful result / distinct activated actors.
+- Conversion: distinct first-positive-settlement actors / eligible signups; diagnose checkout completion separately.
+- First-paying-stranger outcome: qualified unrelated real first-positive payer(s), scoped experiment dates, exclusions explicit.
+- Refund/net: separate refund receipts, net gross minus verified refunds by same currency; label mixed windows/checks. Churn: actual ended accounts / eligible active account cohort.
+- Unknown data is unknown; 0 only after verified complete observation. List denominator and uncertainty, do not claim rates from tiny unknown samples.
 
-## Identify calls
+## Weekly review
 
-On sign-in: `identify(userId, { email, plan, created_at })`.
-Server-side events (webhooks) use `distinctId: userId` — same ID as client-side, or funnels break.
+| Metric | Numerator / denominator | Cohort window | Source/check & date | Verified/partial/unverified | Next check/owner |
+|---|---|---|---|---|---|
+| ... | unknown | ... | ... | unverified | ... |
 
-## Weekly review (Monday, 15 min)
-
-1. Activation rate vs. last week — if down, watch session replays of non-activated signups
-2. Funnel: signup → core action — where's the drop-off step?
-3. Any unexpected payer? Reply to them within 24h and ask what triggered it
+Compare pre-registered threshold, give one reversible fix and re-check. Contact/publication/payment activation stays founder-approved.

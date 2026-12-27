@@ -3,26 +3,25 @@
   "evals": [
     {
       "id": 1,
-      "prompt": "I have zero analytics on my app. Next.js on Vercel, Clerk auth, Stripe payments. It's a document-signing tool for landlords. What should I track and how do I set it up? I don't want to drown in dashboards.",
-      "expected_output": "A tool stack recommendation (Vercel Analytics + PostHog, Stripe dashboard for revenue), the 5 events named for this product (e.g. document_signed as core action), copy-paste PostHog setup for Next.js including server-side Stripe webhook events, env vars list, a filled tracking plan, and the 15-minute weekly review habit.",
+      "prompt": "Stripe checkout completed with a zero-dollar trial, delayed unpaid completion then settlement and retries. What counts?",
+      "expected_output": "Correct diagnostic and verified positive scoped settlement contract; one first unrelated payer only.",
       "assertions": [
-        "A specific tool stack is recommended with reasoning fitted to Next.js/Vercel",
-        "Exactly 5 core events are defined, named for this product's domain (document signing)",
-        "Implementation code covers both client-side capture and server-side Stripe webhook events",
-        "The identify call after Clerk auth is included",
-        "Derived metrics (activation, conversion, retention proxy) are defined from the 5 events",
-        "A weekly review routine is included honoring the no-dashboards request"
+        "No unconditional capture from checkout.session.completed or invoice.paid.",
+        "Canonical payment/settlement identity and durable once/account marker; duplicate not double payment.",
+        "Founder/test/friend/unknown excluded from first-paying-stranger proof; prior sprint excluded.",
+        "Refunds separate by identity/currency, net not double-subtracted.",
+        "No email/session replay by default."
       ]
     },
     {
       "id": 2,
-      "prompt": "i installed posthog 2 months ago and it's tracking 47 different events someone (me) made up on random nights. i have no idea what any of it means. help me clean this up.",
-      "expected_output": "A triage plan: identify the 5 events that matter, map existing events onto them, deprecate the rest (don't delete history), fix naming going forward with a convention, and a filled tracking plan as the new source of truth.",
+      "prompt": "I have 47 analytics events and no clarity; clean up tracking on a Flask or Next.js app.",
+      "expected_output": "Minimal event plan using existing stack, history retained, native tests, labeled gaps.",
       "assertions": [
-        "The output reduces to a small core event set rather than organizing all 47",
-        "A naming convention is prescribed for future events",
-        "The plan preserves historical data (deprecate/ignore) rather than advising deletion",
-        "A concrete mapping exercise or tracking-plan document is produced as the deliverable"
+        "No required account, SDK install or paid call for core result.",
+        "Actual successful useful result not failed call.",
+        "Unique cohort numerator/denominator/window; unknown not zero.",
+        "No production analytics writes."
       ]
     }
   ]
