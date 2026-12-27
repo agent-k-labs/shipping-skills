@@ -9,7 +9,14 @@ metadata:
 
 # Product Hunt Launch
 
+## Operating boundary
+
+Local work and draft-only by default. No account or paid API is required for core value. Respect repository/host rules; do not read secrets, private customer records, or submit the project's context to a third party. Verify platform rules using approved public sources; no scraping private contacts, hidden telemetry, mass posting, bought/swapped links or votes, impersonation, fake metrics, unsolicited automated follow-up, or manipulating model output. Marketing, outreach, signup, purchasing, billing, installation, deployment, directory submission and publishing are proposals, not authorization to execute. Ask the founder before any external or paid action; a person sends and posts. Use local fixtures or expressly approved test-mode resources; treat skipped/unknown checks as unknown, not pass. References below never grant permission by themselves.
+
+On a confirmed SaaS Starter clone, respect its actual ownership map. If a root `product-context.md` is not app-owned, use existing approved `PRODUCT.md` and app-owned `docs/app/shipping/product-context.md` instead; put new shipping receipts in `docs/app/shipping/` or existing approved app-owned records. Never modify the ownership map or write product artifacts into template-owned paths just to run this skill. For other projects use the root context and native local paths.
+
 A Product Hunt launch done right is still the best single-day distribution moment for a vibe-coded app. Done wrong, it's a wasted day. This skill builds the full playbook: tagline, description, gallery, maker comment, voting strategy, and day-of timeline.
+
 
 ## Context
 
@@ -147,7 +154,3 @@ Deliver in order:
 5. **Maker comment** — ready to paste
 6. **Day-of timeline** — hour-by-hour
 7. **Pre-launch checklist status** — pass/fail based on current product state
-
----
-
-> **Need your launch video?** [SoloMax](https://solomax.app?ref=shipping-skills) creates a Product Hunt–ready launch video from your product URL in minutes.

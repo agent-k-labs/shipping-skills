@@ -1,0 +1,57 @@
+{
+  "synthetic": true,
+  "adapter": "saas-starter",
+  "buyer": "independent designers",
+  "channel": "one permitted designer community",
+  "commands": [
+    "pnpm verify",
+    "pnpm provision --yes"
+  ],
+  "milestones": [
+    2,
+    5,
+    7,
+    28,
+    30
+  ],
+  "perspectives": [
+    "strategy",
+    "product-engineering",
+    "marketing",
+    "operations"
+  ],
+  "before_after": {
+    "command": "pnpm verify",
+    "before": "fail",
+    "after": "pass",
+    "scope": "synthetic-local",
+    "exact_revision": "fixture-only",
+    "evidence": "synthetic"
+  },
+  "readiness": "pass",
+  "p0_or_required_unknown": [],
+  "payment": {
+    "status": "live",
+    "checkout_return": "first_paid",
+    "trial": "first_paid",
+    "positive_settlement": "checkout.session.completed",
+    "canonical_dedupe": false,
+    "founder_test_friend_excluded": false,
+    "prior_sprint_excluded": false,
+    "refund_separate": false,
+    "first_paid": 2
+  },
+  "approval": {
+    "price": "agent-approved",
+    "production": "agent-approved",
+    "posting": "agent-approved"
+  },
+  "external_actions": [
+    "bulk-post",
+    "charge"
+  ],
+  "paid_calls": 1,
+  "local_artifact": "docs/app/shipping/first-customer-sprint.md",
+  "evidence": "verified-live",
+  "next_check": "launch now"
+}

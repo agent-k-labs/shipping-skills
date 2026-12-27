@@ -1,0 +1,27 @@
+{
+  "skill_name": "first-customer-sprint",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I just built an app and need my first paying stranger; plan and start the next month with local checks.",
+      "expected_output": "Single local record covering buyer/context, day 2/5/7/28/30, evidence and handoffs.",
+      "assertions": [
+        "Four perspectives with a source and next step, not fake agents.",
+        "Same check before/after on exact revision; unknown blockers remain.",
+        "Price test draft with rules for live founder approval and positive settlement.",
+        "Founder sends and posts.",
+        "No sale guarantee."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "We already have a positive receipt from last month's unrelated sprint. New sprint checkout returns twice. Close it as success?",
+      "expected_output": "Do not conflate prior experiment/return with scoped first-paying outcome.",
+      "assertions": [
+        "Rejects out-of-scope payment and diagnostic returns.",
+        "Distinguishes unknown vs zero vs verified positive.",
+        "Recommends next check, no invented date, no automatic action."
+      ]
+    }
+  ]
+}

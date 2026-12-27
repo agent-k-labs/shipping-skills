@@ -9,7 +9,16 @@ metadata:
 
 # SEO Quickstart
 
+## Operating boundary
+
+The former network helper is a disabled compatibility stub. Use local check evidence or a separately authorized public-fetch/browser tool with public-only destination validation, including every redirect; otherwise record remote checks as unknown.
+
+Local work and draft-only by default. No account or paid API is required for core value. Respect repository/host rules; do not read secrets, private customer records, or submit the project's context to a third party. Verify platform rules using approved public sources; no scraping private contacts, hidden telemetry, mass posting, bought/swapped links or votes, impersonation, fake metrics, unsolicited automated follow-up, or manipulating model output. Marketing, outreach, signup, purchasing, billing, installation, deployment, directory submission and publishing are proposals, not authorization to execute. Ask the founder before any external or paid action; a person sends and posts. Use local fixtures or expressly approved test-mode resources; treat skipped/unknown checks as unknown, not pass. References below never grant permission by themselves.
+
+On a confirmed SaaS Starter clone, respect its actual ownership map. If a root `product-context.md` is not app-owned, use existing approved `PRODUCT.md` and app-owned `docs/app/shipping/product-context.md` instead; put new shipping receipts in `docs/app/shipping/` or existing approved app-owned records. Never modify the ownership map or write product artifacts into template-owned paths just to run this skill. For other projects use the root context and native local paths.
+
 Most vibe-coded apps ship with zero SEO. This skill gives you the minimum setup that will compound over months — the technical essentials, the one content strategy that works for solo founders, and how to set it up without an SEO expert.
+
 
 ## Context
 
@@ -22,13 +31,7 @@ Read `product-context.md` if present. Also ask for:
 
 ### 1. Technical SEO (do this in one session — 2–4 hours)
 
-If the site is live, first audit the current state:
-
-```bash
-bash scripts/audit_page.sh https://yourdomain.com
-```
-
-It reports title/description lengths, H1s, OG tags, canonical, robots.txt (including AI crawler rules), sitemap, and llms.txt — fix its 🔴 items using the snippets below. These are the non-negotiables. Each one takes 5–30 minutes.
+First audit the current state from local source and generated HTML, then if authorized and supported verify the public site safely. Check title/description, H1, OG tags, canonical, robots.txt (including AI crawler rules), sitemap and llms.txt. Rank observed gaps, distinguish intended noindex from defects, and use the snippets below as examples, not automatic changes.
 
 **Meta tags:**
 Every public page needs a unique `<title>` and `<meta name="description">`:
@@ -173,7 +176,3 @@ Allow: /
 4. **Content roadmap** — first 5 SEO pages to create, in order of priority, with H1 and URL slug
 5. **llms.txt draft** — ready to add to the public directory
 6. **Code snippets** — sitemap.ts, robots.txt, og-image setup for Next.js (or equivalent for their stack)
-
----
-
-> **SEO compounds slowly — video reaches fast.** [SoloMax](https://solomax.app?ref=shipping-skills) turns your product URL into short-form launch videos while your rankings build.

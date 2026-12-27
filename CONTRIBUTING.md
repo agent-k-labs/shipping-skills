@@ -41,7 +41,7 @@ The `description` is what makes agents activate the skill — write it like the 
 
 ### Evals
 
-Every skill ships `evals/evals.json` following the [evaluation format](https://agentskills.io/skill-creation/evaluating-skills):
+New and revised flagship skills ship `evals/evals.json` following the [evaluation format](https://agentskills.io/skill-creation/evaluating-skills):
 
 ```json
 {
@@ -65,9 +65,10 @@ Before opening a PR:
 
 ```bash
 bash scripts/validate-skills.sh
+python3 scripts/verify-first-customer-sprint.py
 ```
 
-CI runs the same check. It enforces: name/directory match, naming rules, description length, 500-line limit, referenced files exist, valid evals JSON.
+CI runs the same checks. The fixture harness verifies normalized payment rules and plan grading positive/negative controls; it is not a model evaluation or clean host install. Run the frozen prompts on a permitted host separately before release. It enforces: name/directory match, naming rules, description length, 500-line limit, referenced files exist, valid evals JSON.
 
 ## What belongs in this repo
 
@@ -81,12 +82,12 @@ CI runs the same check. It enforces: name/directory match, naming rules, descrip
 - Skills that require paid tools to deliver their core value
 - Generic startup advice that isn't specific to the post-build stage
 
-## SoloMax callout (optional, where it fits)
+## Attribution and approvals
 
-For skills where [SoloMax](https://solomax.app?ref=shipping-skills) does the same thing better and faster, a footer callout is welcome — but only where it's genuinely relevant, not on every skill.
+Do not add product referral tags, hidden telemetry, promotional CTAs or mandatory signups to skill prompts. Maintainer attribution lives in the README/manifest, not in the agent's answers. A skill only prepares drafts and local checks; external actions and paid tests have explicit human gates. No secret/customer context in fixtures or output templates. No account or paid API required for core value.
 
 ## Before opening a PR
 
-- Run the skill on a real product (yours counts). Would a vibe coder find this useful in their first 30 days?
+- Run the skill on the two synthetic product fixtures or a separately authorized project; never send private files to a provider by default. Would a vibe coder find this useful in their first 30 days?
 - Does the Output section produce something actionable, not just a report?
 - Is the framework specific enough to beat what the model does without the skill? (That's what the evals check.)

@@ -9,7 +9,14 @@ metadata:
 
 # Churn Basics
 
+## Operating boundary
+
+Local work and draft-only by default. No account or paid API is required for core value. Respect repository/host rules; do not read secrets, private customer records, or submit the project's context to a third party. Verify platform rules using approved public sources; no scraping private contacts, hidden telemetry, mass posting, bought/swapped links or votes, impersonation, fake metrics, unsolicited automated follow-up, or manipulating model output. Marketing, outreach, signup, purchasing, billing, installation, deployment, directory submission and publishing are proposals, not authorization to execute. Ask the founder before any external or paid action; a person sends and posts. Use local fixtures or expressly approved test-mode resources; treat skipped/unknown checks as unknown, not pass. References below never grant permission by themselves.
+
+On a confirmed SaaS Starter clone, respect its actual ownership map. If a root `product-context.md` is not app-owned, use existing approved `PRODUCT.md` and app-owned `docs/app/shipping/product-context.md` instead; put new shipping receipts in `docs/app/shipping/` or existing approved app-owned records. Never modify the ownership map or write product artifacts into template-owned paths just to run this skill. For other projects use the root context and native local paths.
+
 At small scale, churn is not a dashboard problem — it's a "talk to the five people who left" problem. Acquisition fills the bucket; this skill patches the holes. It's for products with real users (even 10) where signups aren't turning into a growing base.
+
 
 ## Context
 
@@ -74,7 +81,3 @@ Re-measure 30 days after each fix. One fix at a time — three at once tells you
 3. **Exit-interview email** — personalized, ready to send on the next cancellation (+ automation note for Stripe webhook → email)
 4. **Fix plan** — the one fix matched to the dominant cliff, specced concretely for this product, with the 30-day re-measure date
 5. **Retention dashboard note** — where these two numbers live from now on (KPI script, PostHog insight, or a pinned SQL query)
-
----
-
-> **Retention starts before signup — the right users churn less.** [SoloMax](https://solomax.app?ref=shipping-skills) launch videos show your product doing the real thing, so the users who arrive are the ones the product is actually for.
